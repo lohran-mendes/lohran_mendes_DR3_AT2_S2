@@ -1,17 +1,25 @@
 package edu.infnet;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import edu.infnet.client.MensalistasClient;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+import java.io.IOException;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        MensalistasClient mensalistasClient = new MensalistasClient();
+
+        // adiciona alguns mensalistas
+        mensalistasClient.createMensalista("Lohran Mendes", "123456");
+        mensalistasClient.createMensalista("Maria Eduarda", "123457");
+        mensalistasClient.createMensalista("Marcela Mendes", "123458");
+
+        // lista todos os mensalistas
+        System.out.println("\nListando todos os mensalistas registrados:\n" + mensalistasClient.listMensalistas());
+
+        // lista mensalista pela matrícula 123456
+        System.out.println("\nListando mensalista da matrícula 123456\n" + mensalistasClient.getMensalistaByMatricula("123456"));
+
+        // imprime o status da API
+        System.out.println("\nImprimindo mensagem de status da API:\n" + mensalistasClient.getStatus());
     }
 }
